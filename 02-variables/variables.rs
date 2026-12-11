@@ -1,36 +1,57 @@
 // Title: Variables
+// Group: Basics
 // Language: rust
 //
-// In Rust, variables provide explicit type information, aiding in type safety
-// checks by the compiler. Here, we demonstrate variable mutability,
-// reassignment, type inference, and explicit type declaration. Additionally,
-// Rust allows variable shadowing, enabling the redeclaration of a variable
-// with a different type.
+// Variables are declared with `let`. Every variable has a type that is known
+// at compile time, so the compiler can check how it is used.
 
 fn main() {
 
-    // By default, variables are immutable
+    // #### Mutability
+
+    // Variables are immutable by default: assigning a new value to `x`
+    // doesn't compile.
     let x = 5;
     println!("The value of x is: {}", x);
 
-    // To make a variable mutable, use the `mut` keyword
+    // With `mut`, a variable can be given a new value.
     let mut y = 5;
     println!("The value of y is: {}", y);
-
-    // Variables can be reassigned
     y = 6;
     println!("The value of y is: {}", y);
 
-    // Types can be inferred
-    let z = 5; // z: i32
-    println!("The value of z is: {}", z);
+    // #### Types
 
-    // Or types can be explicitly declared
+    // The type is usually inferred, here `i32`, but can also be written out.
+    let z = 5;
+    println!("The value of z is: {}", z);
     let a: i32 = 5;
     println!("The value of a is: {}", a);
 
-    // Variables can be [shadowed](), the variable `a` is redeclared
-    // with a different type, and the value is reassigned.
+    // A variable can be assigned later, as long as it's before its first use.
+    let b;
+    b = 10;
+    println!("The value of b is: {}", b);
+
+    // #### Shadowing and Scope
+
+    // A new `let` with the same name *shadows* the old variable. The new one
+    // can have a different type: here `a` becomes a string.
     let a = "hello, world!";
     println!("The value of a is: {}", a);
+
+    // A variable lives until the end of its block, so shadowing inside a
+    // block ends with that block.
+    {
+        let a = 42;
+        println!("Inside the block, a is: {}", a);
+    }
+    println!("Outside the block, a is: {}", a);
+
+    // #### Unused Variables
+
+    // The compiler warns about unused variables; a `_` at the start of the
+    // name tells it that's intentional.
+    let _unused = 3;
+
 }

@@ -1,46 +1,46 @@
 // Title: Constants
+// Group: Basics
 // Language: rust
 //
-// Constants are immutable values that are bound to a name and are not allowed
-// to change throughout the execution of the program. Constants can be declared
-// in any scope, including the global scope, which makes them useful for values
-// that many parts of code need to know about.
+// A constant is a name for a value that never changes. Constants can be
+// declared in any scope, including outside functions, so the whole program
+// can use them.
 
-// Constants are declared using the const keyword. Naming convention for
-// constant's is to all upper case characters and underscores for spaces.
-const GLOBAL_CONSTANT: u32 = 100_000;
+// #### Declaring Constants
+
+// `const` always needs a type. Names are `UPPER_SNAKE_CASE`, and `_` can
+// group the digits of a number.
+const MAX_POINTS: u32 = 100_000;
+
+// A `static` is similar, but has one fixed place in memory for the whole
+// program, while a `const` is copied wherever it is used. Prefer `const`.
+static GREETING: &str = "hello";
 
 fn main() {
-    println!("{}", GLOBAL_CONSTANT);
+    println!("{} {}", MAX_POINTS, GREETING);
 
-    // integer
-    const ONE: u32 = 1;
-    println!("{}", ONE);
+    // #### Constant Types
 
-    // floating-point number
+    // A constant can have any type whose value is known at compile time,
+    // including tuples and arrays. `{:?}` prints those in debug format.
     const PI: f32 = 3.14159;
-    println!("{}", PI);
-
-    // boolean
-    const TRUE: bool = true;
-    println!("{}", TRUE);
-
-    // character
     const CRAB: char = '🦀';
-    println!("{}", CRAB);
+    const PAIR: (bool, char) = (true, CRAB);
+    const ONES: [u32; 3] = [1, 1, 1];
+    println!("{} {} {:?} {:?}", PI, CRAB, PAIR, ONES);
 
-    // Tuples, if all members are types that are valid for constants
-    const TUPLE: (u32, f32, bool, char) = (ONE, PI, TRUE, CRAB);
-    println!("{:?}", TUPLE);
+    // #### Constant Expressions
 
-    // Arrays, if all members are types that are valid for constants
-    const ARRAY: [u32; 3] = [ONE, ONE, ONE];
-    println!("{:?}", ARRAY);
-
-    // The compiler is able to evaluate (limited) constant expressions at
-    // compile time and insert the resulting value into the code where the
-    // constant is used. This can be helpful for numeric values that you don't
-    // want to type out completely.
+    // A constant can be computed from an expression; the compiler works out
+    // the result once, at compile time.
     const SECONDS_IN_A_DAY: u32 = 60 * 60 * 24;
     println!("{}", SECONDS_IN_A_DAY);
+
+    // A `const fn` can be called in such an expression.
+    const fn square(x: u32) -> u32 {
+        x * x
+    }
+    const SQUARED: u32 = square(12);
+    println!("{}", SQUARED);
+
 }
