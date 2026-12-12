@@ -1,5 +1,5 @@
 # Language: shell
-$ rustc scalar-types.rs
+$ rustc --edition 2024 scalar-types.rs
 $ ./scalar-types
 signed: -8 -16 -32 -64 -128 -64
 unsigned: 8 16 32 64 128 64

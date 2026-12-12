@@ -1,5 +1,5 @@
 # Language: shell
-$ rustc arrays.rs
+$ rustc --edition 2024 arrays.rs
 $ ./arrays
 arr_inferred: [1, 2, 3, 4, 5]
 arr_explicit: [1, 2, 3, 4, 5]

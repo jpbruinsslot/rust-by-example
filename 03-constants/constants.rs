@@ -2,9 +2,9 @@
 // Group: Basics
 // Language: rust
 //
-// A constant is a name for a value that never changes. Constants can be
-// declared in any scope, including outside functions, so the whole program
-// can use them.
+// Constants are declared with `const`. Unlike an immutable `let` variable, a
+// constant is computed at compile time, must have its type written out, and can
+// be declared outside functions, so the whole program can use it.
 
 // #### Declaring Constants
 
@@ -40,7 +40,7 @@ fn main() {
     const fn square(x: u32) -> u32 {
         x * x
     }
+
     const SQUARED: u32 = square(12);
     println!("{}", SQUARED);
-
 }

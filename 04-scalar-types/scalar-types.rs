@@ -6,7 +6,6 @@
 // numbers, Booleans and characters.
 
 fn main() {
-
     // #### Integers
 
     // Signed integers (`i`) can be negative. The number is the size in bits;
@@ -97,5 +96,4 @@ fn main() {
     let cat = '😻';
     println!("{} {} {}", letter, math, cat);
     println!("size of char: {} bytes", std::mem::size_of::<char>());
-
 }

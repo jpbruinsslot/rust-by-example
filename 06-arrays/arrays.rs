@@ -2,13 +2,11 @@
 // Group: Basics
 // Language: rust
 //
-// The array type is a compound type that allows you to store multiple values
-// of the same type next to each other in memory. Arrays are useful when you
-// want your data allocated on the stack rather than the heap or when you want
-// to ensure you always have a fixed number of elements.
+// An *array* holds a fixed number of values of the same type. The length is
+// part of the type, as in `[i32; 5]`, so an array can't grow or shrink; for a
+// list that grows, use a [vector](vectors).
 
 fn main() {
-
     // #### Creating Arrays
 
     // Initialize array with values of same type
@@ -69,9 +67,13 @@ fn main() {
 
     // Some useful methods. `sort` needs a mutable array.
     let mut numbers = [3, 1, 2];
+
     numbers.sort();
     println!("sorted: {:?}", numbers);
-    println!("contains 2: {}", numbers.contains(&2));
+
+    let contains_two: bool = numbers.contains(&2);
+    println!("contains 2: {}", contains_two);
+
     let sum: i32 = numbers.iter().sum();
     println!("sum: {}", sum);
 
@@ -86,5 +88,4 @@ fn main() {
     for (i, element) in arr.iter().enumerate() {
         println!("index: {}, element: {}", i, element);
     }
-
 }

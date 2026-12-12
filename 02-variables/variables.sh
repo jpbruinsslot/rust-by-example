@@ -1,5 +1,5 @@
 # Language: shell
-$ rustc variables.rs
+$ rustc --edition 2024 variables.rs
 $ ./variables
 The value of x is: 5
 The value of y is: 5

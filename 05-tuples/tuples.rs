@@ -2,12 +2,11 @@
 // Group: Basics
 // Language: rust
 //
-// Tuples are a general way of grouping together a number of values with a
-// variety of types into one compound type. Tuples have a fixed length: once
-// declared, they cannot grow or shrink in size.
+// A *tuple* groups a fixed number of values, which can have different types,
+// into one value. When the parts deserve names, use a [struct](structs)
+// instead.
 
 fn main() {
-
     // #### Creating and Accessing Tuples
 
     // Here we create a tuple type with elements of different types
@@ -44,5 +43,4 @@ fn main() {
     // expressions and functions that don't return anything.
     let unit = ();
     println!("unit: {:?}", unit);
-
 }

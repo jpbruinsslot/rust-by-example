@@ -2,11 +2,11 @@
 // Group: Basics
 // Language: rust
 //
-// Variables are declared with `let`. Every variable has a type that is known
-// at compile time, so the compiler can check how it is used.
+// Variables are declared with `let` and are *immutable* by default: a value
+// can't change unless the variable is marked `mut`. Types are checked at
+// compile time, but usually inferred.
 
 fn main() {
-
     // #### Mutability
 
     // Variables are immutable by default: assigning a new value to `x`
@@ -17,6 +17,7 @@ fn main() {
     // With `mut`, a variable can be given a new value.
     let mut y = 5;
     println!("The value of y is: {}", y);
+
     y = 6;
     println!("The value of y is: {}", y);
 
@@ -25,6 +26,7 @@ fn main() {
     // The type is usually inferred, here `i32`, but can also be written out.
     let z = 5;
     println!("The value of z is: {}", z);
+
     let a: i32 = 5;
     println!("The value of a is: {}", a);
 
@@ -53,5 +55,4 @@ fn main() {
     // The compiler warns about unused variables; a `_` at the start of the
     // name tells it that's intentional.
     let _unused = 3;
-
 }
